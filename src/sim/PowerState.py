@@ -70,3 +70,8 @@ class PowerState(SimObject):
     clk_gate_min = Param.Latency('1ns',"Min value of the distribution")
     clk_gate_max = Param.Latency('1s',"Max value of the distribution")
     clk_gate_bins = Param.Unsigned('20', "# bins in clk gated distribution")
+
+    # The objects which drive the power state of this object. If the list is
+    # empty, the object determines its power state independently.
+    leaders = VectorParam.PowerState(
+        [], "Objects which drive the power state of this object")
