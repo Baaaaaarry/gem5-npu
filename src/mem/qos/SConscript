@@ -38,9 +38,11 @@
 Import('*')
 
 SimObject('QoSMemCtrl.py')
+SimObject('QoSMemSinkCtrl.py')
 SimObject('QoSPolicy.py')
 SimObject('QoSTurnaround.py')
 
 Source('policy.cc')
 Source('q_policy.cc')
 Source('mem_ctrl.cc')
+Source('mem_sink.cc')
