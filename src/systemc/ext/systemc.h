@@ -33,6 +33,7 @@
 #include "systemc"
 
 // Collect "using" declarations for the various namespaces.
+#include "channel/_using.hh"
 #include "core/_using.hh"
 #include "dt/_using.hh"
 

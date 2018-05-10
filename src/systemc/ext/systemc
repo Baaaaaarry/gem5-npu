@@ -30,6 +30,7 @@
 #ifndef __SYSTEMC_EXT_SYSTEMC__
 #define __SYSTEMC_EXT_SYSTEMC__
 
+#include "channel/_channel.hh"
 #include "core/_core.hh"
 #include "dt/_dt.hh"
 
