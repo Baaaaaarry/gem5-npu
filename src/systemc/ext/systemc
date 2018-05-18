@@ -33,5 +33,6 @@
 #include "channel/_channel.hh"
 #include "core/_core.hh"
 #include "dt/_dt.hh"
+#include "utils/_utils.hh"
 
 #endif  //__SYSTEMC_EXT_SYSTEMC__
