@@ -28,12 +28,23 @@
  */
 
 #include "systemc/core/kernel.hh"
+#include "systemc/core/scheduler.hh"
 
 namespace SystemC
 {
 
-Kernel::Kernel(Params *params) : SimObject(params)
+Kernel::Kernel(Params *params) : SimObject(params), t0Event(this) {}
+
+void
+Kernel::startup()
 {
+    schedule(t0Event, curTick());
+}
+
+void
+Kernel::t0Handler()
+{
+    ::sc_gem5::scheduler.initialize();
 }
 
 } // namespace SystemC
