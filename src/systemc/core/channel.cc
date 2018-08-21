@@ -41,6 +41,7 @@ Channel::Channel(sc_core::sc_prim_channel *_sc_chan) : _sc_chan(_sc_chan)
 
 Channel::~Channel()
 {
+    popListNode();
     allChannels.erase(this);
 }
 
