@@ -23,12 +23,12 @@
 #include <cstring>
 #include <systemc>    // main SystemC header
 
-#include "tlm_core/2/version.h"
-#include "tlm_core/1/analysis/analysis.h"
-#include "tlm_core/1/req_rsp/req_rsp.h"
-#include "tlm_core/2/interfaces/interfaces.h"
-#include "tlm_core/2/generic_payload/generic_payload.h"
-#include "tlm_core/2/sockets/sockets.h"
-#include "tlm_core/2/quantum/quantum.h"
+#include "tlm_core/2/version.hh"
+#include "tlm_core/1/analysis/analysis.hh"
+#include "tlm_core/1/req_rsp/req_rsp.hh"
+#include "tlm_core/2/interfaces/interfaces.hh"
+#include "tlm_core/2/generic_payload/generic_payload.hh"
+#include "tlm_core/2/sockets/sockets.hh"
+#include "tlm_core/2/quantum/quantum.hh"
 
 #endif /* __SYSTEMC_EXT_TLM__ */
