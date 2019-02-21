@@ -47,9 +47,13 @@ except ImportError:
 if in_gem5:
     from . import SimObject
     from . import core
+    from . import defines
     from . import objects
     from . import params
     from . import stats
+    if defines.buildEnv['USE_SYSTEMC']:
+        from . import systemc
+        from . import tlm
     from . import util
 
     from .event import *
