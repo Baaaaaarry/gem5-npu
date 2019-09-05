@@ -34,15 +34,16 @@
 
 #include "mem/cache/compressors/cpack.hh"
 
+#include "mem/cache/compressors/dictionary_compressor_impl.hh"
 #include "params/CPack.hh"
 
 CPack::CPack(const Params *p)
-    : DictionaryCompressor(p)
+    : DictionaryCompressor<uint32_t>(p)
 {
 }
 
 void
-CPack::addToDictionary(std::array<uint8_t, 4> data)
+CPack::addToDictionary(DictionaryEntry data)
 {
     assert(numEntries < dictionarySize);
     dictionary[numEntries++] = data;
@@ -52,7 +53,7 @@ std::unique_ptr<BaseCacheCompressor::CompressionData>
 CPack::compress(const uint64_t* data, Cycles& comp_lat, Cycles& decomp_lat)
 {
     std::unique_ptr<BaseCacheCompressor::CompressionData> comp_data =
-        DictionaryCompressor::compress(data);
+        DictionaryCompressor<uint32_t>::compress(data);
 
     // Set compression latency (Accounts for pattern matching, length
     // generation, packaging and shifting)
