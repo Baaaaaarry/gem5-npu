@@ -28,7 +28,8 @@
 
 #include "arch/x86/pseudo_inst.hh"
 
-#include "arch/x86/system.hh"
+#include "arch/x86/fs_workload.hh"
+#include "arch/x86/isa_traits.hh"
 #include "cpu/thread_context.hh"
 #include "debug/PseudoInst.hh"
 #include "mem/se_translating_port_proxy.hh"

@@ -32,6 +32,7 @@ if env['TARGET_ISA'] == 'sparc':
     Source('asi.cc')
     Source('decoder.cc')
     Source('faults.cc')
+    Source('fs_workload.cc')
     Source('interrupts.cc')
     Source('isa.cc')
     Source('linux/linux.cc')
@@ -49,6 +50,7 @@ if env['TARGET_ISA'] == 'sparc':
     Source('utility.cc')
     Source('vtophys.cc')
 
+    SimObject('SparcFsWorkload.py')
     SimObject('SparcInterrupts.py')
     SimObject('SparcISA.py')
     SimObject('SparcNativeTrace.py')

@@ -38,75 +38,14 @@
 #ifndef __ARCH_X86_SYSTEM_HH__
 #define __ARCH_X86_SYSTEM_HH__
 
-#include <string>
-#include <vector>
-
-#include "arch/x86/regs/misc.hh"
 #include "params/X86System.hh"
 #include "sim/system.hh"
-
-namespace X86ISA
-{
-    namespace SMBios
-    {
-        class SMBiosTable;
-    }
-    namespace IntelMP
-    {
-        class FloatingPointer;
-        class ConfigTable;
-    }
-
-    void installSegDesc(ThreadContext *tc, SegmentRegIndex seg,
-                        SegDescriptor desc, bool longmode);
-
-    /* memory mappings for KVMCpu in SE mode */
-    const uint64_t syscallCodeVirtAddr = 0xffff800000000000;
-    const uint64_t GDTVirtAddr = 0xffff800000001000;
-    const uint64_t IDTVirtAddr = 0xffff800000002000;
-    const uint64_t TSSVirtAddr = 0xffff800000003000;
-    const uint64_t TSSPhysAddr = 0x63000;
-    const uint64_t ISTVirtAddr = 0xffff800000004000;
-    const uint64_t PFHandlerVirtAddr = 0xffff800000005000;
-    const uint64_t MMIORegionVirtAddr = 0xffffc90000000000;
-    const uint64_t MMIORegionPhysAddr = 0xffff0000;
-}
 
 class X86System : public System
 {
   public:
-    typedef X86SystemParams Params;
-    X86System(Params *p);
-    ~X86System();
-
-/**
- * Serialization stuff
- */
-  public:
-
-    void initState();
-
-  protected:
-
-    X86ISA::SMBios::SMBiosTable * smbiosTable;
-    X86ISA::IntelMP::FloatingPointer * mpFloatingPointer;
-    X86ISA::IntelMP::ConfigTable * mpConfigTable;
-    X86ISA::ACPI::RSDP * rsdp;
-
-    void writeOutSMBiosTable(Addr header,
-            Addr &headerSize, Addr &tableSize, Addr table = 0);
-
-    void writeOutMPTable(Addr fp,
-            Addr &fpSize, Addr &tableSize, Addr table = 0);
-
-    const Params *params() const { return (const Params *)_params; }
-
-    virtual Addr fixFuncEventAddr(Addr addr)
-    {
-        // XXX This may eventually have to do something useful.
-        return addr;
-    }
+    using System::System;
+    Addr fixFuncEventAddr(Addr addr) override { return addr; }
 };
 
-#endif
-
+#endif // __ARCH_X86_SYSTEM_HH__
