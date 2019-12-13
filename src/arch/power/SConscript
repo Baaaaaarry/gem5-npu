@@ -43,6 +43,7 @@ if env['TARGET_ISA'] == 'power':
     Source('interrupts.cc')
     Source('linux/linux.cc')
     Source('linux/process.cc')
+    Source('mmu.cc')
     Source('isa.cc')
     Source('pagetable.cc')
     Source('process.cc')
@@ -52,6 +53,7 @@ if env['TARGET_ISA'] == 'power':
 
     SimObject('PowerInterrupts.py')
     SimObject('PowerISA.py')
+    SimObject('PowerMMU.py')
     SimObject('PowerTLB.py')
 
     DebugFlag('Power')
