@@ -28,9 +28,10 @@
 #ifndef __SEMI_CALL_TYPE_H__
 #define __SEMI_CALL_TYPE_H__
 
+#include "args.h"
 #include "dispatch_table.h"
 
-int semi_call_type_detect(int *argc, char **argv[]);
+int semi_call_type_detect(Args *args);
 DispatchTable *semi_call_type_init();
 
 #endif // __SEMI_CALL_TYPE_H__

@@ -42,10 +42,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "args.h"
+
 int
-parse_int_args(int argc, char *argv[], uint64_t ints[], int len)
+parse_int_args(Args *args, uint64_t ints[], int len)
 {
-    if (argc > len)
+    if (args->argc > len)
         return 0;
 
 // On 32 bit platforms we need to use strtoull to do the conversion
@@ -54,31 +56,33 @@ parse_int_args(int argc, char *argv[], uint64_t ints[], int len)
 #else
 #define strto64 strtoull
 #endif
-    int i;
-    for (i = 0; i < len; ++i)
-        ints[i] = (i < argc) ? strto64(argv[i], NULL, 0) : 0;
+    for (int i = 0; i < len; ++i) {
+        const char *arg = pop_arg(args);
+        ints[i] = arg ? strto64(arg, NULL, 0) : 0;
+    }
 
 #undef strto64
     return 1;
 }
 
 int
-pack_str_into_regs(const char *str, uint64_t regs[], int num_regs)
+pack_arg_into_regs(Args *args, uint64_t regs[], int num_regs)
 {
     const size_t RegSize = sizeof(regs[0]);
     const size_t MaxLen = num_regs * RegSize;
+    const char *arg = pop_arg(args);
 
-    size_t len = strlen(str);
+    memset(regs, 0, MaxLen);
+
+    size_t len = arg ? strlen(arg) : 0;
 
     if (len > MaxLen)
         return 0;
 
-    memset(regs, 0, MaxLen);
-
     while (len) {
         for (int offset = 0; offset < RegSize && len; offset++, len--) {
             int shift = offset * 8;
-            *regs |= (uint64_t)(uint8_t)*str++ << shift;
+            *regs |= (uint64_t)(uint8_t)*arg++ << shift;
         }
         regs++;
     }
