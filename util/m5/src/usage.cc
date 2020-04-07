@@ -42,7 +42,7 @@
 #include <iostream>
 
 #include "call_type.hh"
-#include "commands.hh"
+#include "command.hh"
 #include "usage.hh"
 
 std::string progname;
