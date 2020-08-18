@@ -28,8 +28,14 @@
 #ifndef __ARCH_GENERIC_DECODER_HH__
 #define __ARCH_GENERIC_DECODER_HH__
 
+#include "base/types.hh"
+#include "cpu/static_inst_fwd.hh"
+
 class InstDecoder
 {
+  public:
+    virtual StaticInstPtr fetchRomMicroop(
+            MicroPC micropc, StaticInstPtr curMacroop);
 };
 
 #endif // __ARCH_DECODER_GENERIC_HH__
