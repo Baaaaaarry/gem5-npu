@@ -53,49 +53,23 @@ class RiscvProcess : public Process
 
   public:
     virtual bool mmapGrowsDown() const override { return false; }
-
-    //FIXME RISCV needs to handle 64 bit arguments in its 32 bit ISA.
-    struct SyscallABI : public GenericSyscallABI64
-    {
-        static const std::vector<int> ArgumentRegs;
-    };
-};
-
-namespace GuestABI
-{
-
-template <>
-struct Result<RiscvProcess::SyscallABI, SyscallReturn>
-{
-    static void
-    store(ThreadContext *tc, const SyscallReturn &ret)
-    {
-        if (ret.suppressed() || ret.needsRetry())
-            return;
-
-        if (ret.successful()) {
-            // no error
-            tc->setIntReg(RiscvISA::ReturnValueReg, ret.returnValue());
-        } else {
-            // got an error, return details
-            tc->setIntReg(RiscvISA::ReturnValueReg, ret.encodedValue());
-        }
-    }
-};
-
 };
 
 class RiscvProcess64 : public RiscvProcess
 {
-  protected:
+  public:
     RiscvProcess64(const ProcessParams &params, ::Loader::ObjectFile *objFile);
+
+  protected:
     void initState() override;
 };
 
 class RiscvProcess32 : public RiscvProcess
 {
-  protected:
+  public:
     RiscvProcess32(const ProcessParams &params, ::Loader::ObjectFile *objFile);
+
+  protected:
     void initState() override;
 };
 
