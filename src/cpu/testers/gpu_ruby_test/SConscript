@@ -41,13 +41,16 @@ if env['PROTOCOL'] == 'None':
 
 SimObject('ProtocolTester.py')
 SimObject('CpuThread.py')
+SimObject('DmaThread.py')
 SimObject('GpuWavefront.py')
 SimObject('TesterThread.py')
+SimObject('TesterDma.py')
 
 Source('address_manager.cc')
 Source('episode.cc')
 Source('protocol_tester.cc')
 Source('cpu_thread.cc')
+Source('dma_thread.cc')
 Source('gpu_wavefront.cc')
 Source('tester_thread.cc')
 
