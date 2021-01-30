@@ -42,42 +42,13 @@
 #ifndef __ARCH_RISCV_TYPES_HH__
 #define __ARCH_RISCV_TYPES_HH__
 
-#include "arch/generic/types.hh"
+#include "arch/riscv/pcstate.hh"
 
 namespace RiscvISA
 {
 
 typedef uint32_t MachInst;
 typedef uint64_t ExtMachInst;
-
-class PCState : public GenericISA::UPCState<4>
-{
-  private:
-    bool _compressed;
-    bool _rv32;
-
-  public:
-    PCState() : UPCState() { _compressed = false; _rv32 = false; }
-    PCState(Addr val) : UPCState(val) { _compressed = false; _rv32 = false; }
-
-    void compressed(bool c) { _compressed = c; }
-    bool compressed() { return _compressed; }
-
-    void rv32(bool val) { _rv32 = val; }
-    bool rv32() const { return _rv32; }
-
-    bool
-    branching() const
-    {
-        if (_compressed) {
-            return npc() != pc() + sizeof(MachInst)/2 ||
-                    nupc() != upc() + 1;
-        } else {
-            return npc() != pc() + sizeof(MachInst) ||
-                    nupc() != upc() + 1;
-        }
-    }
-};
 
 }
 
