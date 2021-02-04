@@ -31,9 +31,12 @@ Import('*')
 if env['TARGET_ISA'] == 'riscv':
 
     SimObject('Clint.py')
+    SimObject('Plic.py')
     SimObject('RTC.py')
 
     DebugFlag('Clint')
+    DebugFlag('Plic')
 
     Source('clint.cc')
+    Source('plic.cc')
     Source('rtc.cc')
