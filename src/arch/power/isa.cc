@@ -37,8 +37,9 @@
 
 #include "arch/power/isa.hh"
 
-#include "arch/power/miscregs.hh"
-#include "arch/power/registers.hh"
+#include "arch/power/regs/float.hh"
+#include "arch/power/regs/int.hh"
+#include "arch/power/regs/misc.hh"
 #include "cpu/thread_context.hh"
 #include "params/PowerISA.hh"
 
