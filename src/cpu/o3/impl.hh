@@ -68,12 +68,6 @@ struct O3CPUImpl
      * case.
      */
     typedef O3CPU CPUType;
-
-    enum
-    {
-      MaxWidth = 12,
-      MaxThreads = 4
-    };
 };
 
 #endif // __CPU_O3_SPARC_IMPL_HH__
