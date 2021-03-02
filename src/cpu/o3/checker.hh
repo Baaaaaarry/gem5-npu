@@ -48,10 +48,10 @@
 /**
  * Specific non-templated derived class used for SimObject configuration.
  */
-class O3Checker : public Checker<O3CPUImpl>
+class O3Checker : public Checker<O3DynInstPtr>
 {
   public:
-    O3Checker(const Params &p) : Checker<O3CPUImpl>(p)
+    O3Checker(const Params &p) : Checker<O3DynInstPtr>(p)
     {
         // The checker should check all instructions executed by the main
         // cpu and therefore any parameters for early exit don't make much
