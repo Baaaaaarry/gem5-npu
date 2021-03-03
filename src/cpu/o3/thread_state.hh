@@ -41,17 +41,13 @@
 #ifndef __CPU_O3_THREAD_STATE_HH__
 #define __CPU_O3_THREAD_STATE_HH__
 
-#include "base/callback.hh"
-#include "base/compiler.hh"
-#include "base/output.hh"
+#include <memory>
+
 #include "cpu/thread_context.hh"
 #include "cpu/thread_state.hh"
-#include "sim/full_system.hh"
-#include "sim/sim_exit.hh"
 
-class Event;
-class FunctionalMemory;
 class Process;
+class FullO3CPU;
 
 /**
  * Class that has various thread state, such as the status, the
@@ -60,15 +56,8 @@ class Process;
  * pointer, etc.  It also handles anything related to a specific
  * thread's process, such as syscalls and checking valid addresses.
  */
-template <class Impl>
-struct O3ThreadState : public ThreadState
+class O3ThreadState : public ThreadState
 {
-    typedef ThreadContext::Status Status;
-
-  private:
-    /** Pointer to the CPU. */
-    FullO3CPU *cpu;
-
   public:
     PCEventQueue pcEventQueue;
     /**
@@ -85,46 +74,23 @@ struct O3ThreadState : public ThreadState
      * lead to successive restarts and forward progress couldn't be made. This
      * variable controls if the squashing will occur.
      */
-    bool noSquashFromTC;
+    bool noSquashFromTC = false;
 
     /** Whether or not the thread is currently waiting on a trap, and
      * thus able to be externally updated without squashing.
      */
-    bool trapPending;
+    bool trapPending = false;
 
     /** Pointer to the hardware transactional memory checkpoint. */
     std::unique_ptr<BaseHTMCheckpoint> htmCheckpoint;
 
-    O3ThreadState(FullO3CPU *_cpu, int _thread_num, Process *_process)
-        : ThreadState((BaseCPU *)_cpu, _thread_num, _process), cpu(_cpu),
-          comInstEventQueue("instruction-based event queue"),
-          noSquashFromTC(false), trapPending(false), tc(nullptr)
-    {
-    }
+    O3ThreadState(FullO3CPU *_cpu, int _thread_num, Process *_process);
 
-    void serialize(CheckpointOut &cp) const override
-    {
-        ThreadState::serialize(cp);
-        // Use the ThreadContext serialization helper to serialize the
-        // TC.
-        ::serialize(*tc, cp);
-    }
-
-    void unserialize(CheckpointIn &cp) override
-    {
-        // Prevent squashing - we don't have any instructions in
-        // flight that we need to squash since we just instantiated a
-        // clean system.
-        noSquashFromTC = true;
-        ThreadState::unserialize(cp);
-        // Use the ThreadContext serialization helper to unserialize
-        // the TC.
-        ::unserialize(*tc, cp);
-        noSquashFromTC = false;
-    }
+    void serialize(CheckpointOut &cp) const override;
+    void unserialize(CheckpointIn &cp) override;
 
     /** Pointer to the ThreadContext of this thread. */
-    ThreadContext *tc;
+    ThreadContext *tc = nullptr;
 
     /** Returns a pointer to the TC of this thread. */
     ThreadContext *getTC() { return tc; }
