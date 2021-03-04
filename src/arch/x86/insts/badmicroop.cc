@@ -54,7 +54,7 @@ namespace X86ISA
 // try to delete the static memory when it was destructed.
 
 const StaticInstPtr badMicroop =
-    new X86ISAInst::MicroDebug(dummyMachInst, "panic", "BAD",
+    new MicroDebug(dummyMachInst, "panic", "BAD",
         StaticInst::IsMicroop | StaticInst::IsLastMicroop,
         new GenericISA::M5PanicFault("Invalid microop!"));
 
