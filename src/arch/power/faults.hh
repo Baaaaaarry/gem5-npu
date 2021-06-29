@@ -63,6 +63,9 @@ class UnimplementedOpcodeFault : public PowerFault
         : PowerFault("Unimplemented Opcode")
     {
     }
+
+    void invoke(ThreadContext *tc, const StaticInstPtr &inst =
+                nullStaticInstPtr) override;
 };
 
 
@@ -78,11 +81,16 @@ class MachineCheckFault : public PowerFault
 
 class AlignmentFault : public PowerFault
 {
+  private:
+    Addr vaddr;
   public:
-    AlignmentFault()
-        : PowerFault("Alignment")
+    AlignmentFault(Addr va)
+        : PowerFault("Alignment"), vaddr(va)
     {
     }
+
+    void invoke(ThreadContext *tc, const StaticInstPtr &inst =
+                nullStaticInstPtr) override;
 };
 
 
@@ -93,6 +101,9 @@ class TrapFault : public PowerFault
         : PowerFault("Trap")
     {
     }
+
+    void invoke(ThreadContext *tc, const StaticInstPtr &inst =
+                nullStaticInstPtr) override;
 };
 
 } // namespace PowerISA
