@@ -27,7 +27,10 @@
 Import('*')
 
 SimObject('LupioRTC.py', tags='riscv isa')
+SimObject('LupioRNG.py', tags='riscv isa')
 
+DebugFlag('LupioRNG')
 DebugFlag('LupioRTC')
 
 Source('lupio_rtc.cc', tags='riscv isa')
+Source('lupio_rng.cc', tags='riscv isa')
