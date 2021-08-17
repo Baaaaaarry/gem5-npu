@@ -43,76 +43,16 @@
 
 #include "sim/init.hh"
 
-#include <zlib.h>
-
-#include <list>
+#include <map>
 #include <string>
-#include <vector>
 
-#include "base/compiler.hh"
 #include "base/cprintf.hh"
-#include "base/logging.hh"
-#include "base/types.hh"
 #include "python/pybind11/pybind.hh"
 
 namespace py = pybind11;
 
 namespace gem5
 {
-
-EmbeddedPython::EmbeddedPython(const char *abspath, const char *modpath,
-        const unsigned char *code, int zlen, int len)
-    : abspath(abspath), modpath(modpath), code(code), zlen(zlen), len(len)
-{
-    getList().push_back(this);
-}
-
-std::list<EmbeddedPython *> &
-EmbeddedPython::getList()
-{
-    static std::list<EmbeddedPython *> the_list;
-    return the_list;
-}
-
-/*
- * Uncompress and unmarshal the code object stored in the
- * EmbeddedPython
- */
-py::object
-EmbeddedPython::getCode() const
-{
-    Bytef marshalled[len];
-    uLongf unzlen = len;
-    int ret = uncompress(marshalled, &unzlen, (const Bytef *)code, zlen);
-    if (ret != Z_OK)
-        panic("Could not uncompress code: %s\n", zError(ret));
-    assert(unzlen == (uLongf)len);
-
-    auto marshal = py::module_::import("marshal");
-    return marshal.attr("loads")(py::bytes((char *)marshalled, len));
-}
-
-bool
-EmbeddedPython::addModule() const
-{
-    auto importer = py::module_::import("importer");
-    importer.attr("add_module")(abspath, modpath, getCode());
-    return true;
-}
-
-/*
- * Load and initialize all of the python parts of M5.
- */
-int
-EmbeddedPython::initAll()
-{
-    // Load the embedded python files into the embedded python importer.
-    for (auto *embedded: getList()) {
-        if (!embedded->addModule())
-            return 1;
-    }
-    return 0;
-}
 
 EmbeddedPyBind::EmbeddedPyBind(const char *_name,
                                void (*init_func)(py::module_ &),

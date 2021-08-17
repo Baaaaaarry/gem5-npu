@@ -29,7 +29,7 @@
 #include "pybind11/pybind11.h"
 #include "python/m5ImporterCode.hh"
 
-#include "sim/init.hh"
+#include "python/embedded.hh"
 
 namespace py = pybind11;
 
