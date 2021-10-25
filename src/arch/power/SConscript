@@ -46,6 +46,7 @@ Source('remote_gdb.cc', tags='power isa')
 Source('se_workload.cc', tags='power isa')
 Source('tlb.cc', tags='power isa')
 
+SimObject('PowerDecoder.py', tags='power isa')
 SimObject('PowerInterrupts.py', tags='power isa')
 SimObject('PowerISA.py', tags='power isa')
 SimObject('PowerMMU.py', tags='power isa')
