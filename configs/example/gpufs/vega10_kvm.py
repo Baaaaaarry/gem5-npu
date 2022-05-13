@@ -39,9 +39,6 @@ from amd import AmdGPUOptions
 from common import Options
 from common import GPUTLBOptions
 from ruby import Ruby
-#from VegaConfigs import *
-
-#from m5.objects import *
 
 
 demo_runscript = '''\
@@ -74,7 +71,6 @@ if __name__ == "__m5_main__":
     AmdGPUOptions.addAmdGPUOptions(parser)
     Ruby.define_options(parser)
     GPUTLBOptions.tlb_options(parser)
-    #parseVegaOptions(parser)
     addDemoOptions(parser)
 
     # Parse now so we can override options
@@ -123,8 +119,6 @@ if __name__ == "__m5_main__":
     args.timing_gpu = True
     args.script = tempRunscript
     args.dgpu_xor_low_bit = 0
-
-    print(args.disk_image)
 
     # Run gem5
     runfs.runGpuFSSystem(args)
