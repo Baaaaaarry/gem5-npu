@@ -30,7 +30,7 @@ class O3_ARM_Cortex_x4_FP(FUDesc):
     ]
     count = 4
 
-class O3_ARM_Cortex_x3_SIMD(SIMD_Unit):
+class O3_ARM_Cortex_x4_SIMD(SIMD_Unit):
     count = 2
 
 # Load/Store Units
@@ -56,7 +56,7 @@ class O3_ARM_Cortex_x4_FUP(FUPool):
         O3_ARM_Cortex_x4_Load(),
         O3_ARM_Cortex_x4_Store(),
         O3_ARM_Cortex_x4_FP(),
-        O3_ARM_Cortex_x3_SIMD(),
+        O3_ARM_Cortex_x4_SIMD(),
     ]
 
 class O3_ARM_Cortex_x4_BTB(SimpleBTB):
@@ -128,15 +128,6 @@ class O3_ARM_Cortex_x4(ArmO3CPU):
     switched_out = False
     branchPred = O3_ARM_Cortex_x4_BP()
 
-    mmu = ArmMMU(
-        l2_shared=ArmTLB(
-            entry_type="unified", size=2048, assoc=4, partial_levels=["L2"]
-        ),
-        itb=ArmTLB(
-            entry_type="instruction", size=48, next_level=Parent.l2_shared
-        ),
-        dtb=ArmTLB(entry_type="data", size=48, next_level=Parent.l2_shared),
-    )
 # Instruction Cache
 class O3_ARM_Cortex_x4_ICache(Cache):
     tag_latency = 1
@@ -185,37 +176,7 @@ class O3_ARM_Cortex_x4_L3(Cache):
     tag_latency = 7
     data_latency = 7
     response_latency = 7
-    mshrs = 20
-    tgts_per_mshr = 12
-    write_buffers = 16
+    mshrs = 64
+    tgts_per_mshr = 64
+    write_buffers = 64
     clusivity = "mostly_excl"
-
-# MMU配置
-class O3_ARM_Cortex_x4_MMU:
-    def __init__(self):
-        # 指令TLB配置
-        self.itb = ArmITB(
-            size=48,
-            assoc=3,
-            is_stage2=False,
-            lookup_latency=1,
-            fill_latency=10,
-            tlb_level=1
-        )
-        # 数据TLB配置
-        self.dtb = ArmDTB(
-            size=48,
-            assoc=3,
-            is_stage2=False,
-            lookup_latency=1,
-            fill_latency=10,
-            tlb_level=1
-        )
-        # L2共享TLB配置
-        self.l2_tlb = BaseTLB(
-            size=2048,
-            assoc=16,
-            lookup_latency=2,
-            fill_latency=20,
-            tlb_level=2
-        )
