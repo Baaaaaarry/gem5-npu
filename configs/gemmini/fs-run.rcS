@@ -12,7 +12,7 @@ fi
 
 if [ -x /root/gemmini/gemmini_dev_a_user ] && command -v "$INSMOD" >/dev/null 2>&1; then
     "$INSMOD" /root/gemmini/gemmini_dev_a_drv.ko
-    /root/gemmini/gemmini_dev_a_user 2
+    taskset -c 0 /root/gemmini/gemmini_dev_a_user 2
 else
     echo "Gemmini driver/app not available (check 9p mount and kmod tools)"
 fi
